@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* === ORIGINAL NGO COLOR SYSTEM === */
+  --color-primary-dark: #117864;
+  --color-primary: #0F6B5B;
+  --color-primary-light: #159A80;
+  --color-accent: #F6C445;
+  --color-accent-light: #FFD95A;
+  --color-background: #FFFFFF;
+  --color-cream: #FAFAF8;
+  --color-white: #FFFFFF;
+  --color-border: #E5E7EB;
+
+  /* === TEXT COLORS === */
+  --color-heading: #1A1A2E;
+  --color-body: #4B5563;
+  --color-footer-heading: #1A1A2E;
+  --color-footer-text: #6B7280;
+  --color-footer-link: #6B7280;
+
+  /* === FONT === */
+  --font-sans: "Poppins", sans-serif;
+}
+
+@layer utilities {
+  /* Layout */
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+  .container-custom {
+    @apply max-w-[1280px] mx-auto px-4 sm:px-6;
+  }
+
+  /* Typography */
+  .heading-lg {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1];
+  }
+  .heading-md {
+    @apply text-3xl sm:text-4xl font-bold text-[#117864] leading-tight;
+  }
+  .heading-medium {
+    @apply text-3xl sm:text-4xl font-bold text-heading leading-tight tracking-tight;
+  }
+  .subheading {
+    @apply text-lg text-gray-100 max-w-2xl font-light;
+  }
+  .body-text {
+    @apply text-body leading-relaxed;
+  }
+
+  /* Radius */
+  .radius-section {
+    @apply rounded-3xl;
+  }
+  .radius-card {
+    @apply rounded-2xl;
+  }
+  .radius-button {
+    @apply rounded-full;
+  }
+
+  /* Effects */
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  .card-shadow {
+    @apply shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-shadow duration-300;
+  }
+
+  /* Marquee Animation */
+  .marquee-container {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: #374151;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: #F6C44550;
+  color: #117864;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #117864;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0F6B5B;
+}
+
+/* Marquee keyframes for certifications */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
