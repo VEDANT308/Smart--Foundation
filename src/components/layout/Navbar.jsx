@@ -69,7 +69,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               to={link.path}
-              className={`relative py-1.5 text-[13.5px] font-medium transition-colors duration-300 whitespace-nowrap ${
+              className={`relative py-1.5 text-[13.5px] font-medium transition-all duration-300 whitespace-nowrap cursor-pointer hover:-translate-y-1 hover:drop-shadow-[0_0_10px_rgba(245,197,66,0.5)] ${
                 isSticky
                   ? isActive 
                     ? "text-[#0D6B57]" 

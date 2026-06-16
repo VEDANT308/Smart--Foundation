@@ -7,11 +7,11 @@ import heroImg from "../../assets/images/hero/hero-students.png";
 // Reusable SVG Gold Dot Grid Pattern
 // Significantly darkened dot color and base opacity to make it prominent and visible
 const DotGrid = ({ className, opacity = 0.5 }) => (
-  <svg 
-    width="130" 
-    height="130" 
-    viewBox="0 0 130 130" 
-    className={className} 
+  <svg
+    width="130"
+    height="130"
+    viewBox="0 0 130 130"
+    className={className}
     style={{ opacity }}
     xmlns="http://www.w3.org/2000/svg"
   >
@@ -46,14 +46,22 @@ export default function Hero() {
 
       {/* FAR LEFT GOLD DOT GRID (Placement 2) */}
       {/* Moved to the extreme left edge of the section and kept fully visible */}
-      <div className="absolute top-28 -left-4 sm:left-0 lg:left-2 xl:left-6 z-0 pointer-events-none hidden sm:block">
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-28 -left-4 sm:left-0 lg:left-2 xl:left-6 z-0 pointer-events-none hidden sm:block"
+      >
         <DotGrid opacity={0.45} />
-      </div>
+      </motion.div>
 
       <div className="container-custom relative z-10 w-full pt-[160px] pb-24">
         {/* 45% Content, 55% Visual Layout */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
+
           {/* LEFT: Content (approx 45%) */}
           <div className="lg:col-span-5 flex flex-col justify-center">
             <motion.div
@@ -62,25 +70,125 @@ export default function Hero() {
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               {/* Tagline badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 mb-8 backdrop-blur-sm">
+              {/* Animated Tagline Badge */}
+              {/* Animated Tagline Badge */}
+              <motion.div
+                animate={{
+                  y: [0, -4, 0],
+                  boxShadow: [
+                    "0 0 0px rgba(255,255,255,0.05)",
+                    "0 8px 20px rgba(255,255,255,0.12)",
+                    "0 0 0px rgba(255,255,255,0.05)",
+                  ],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md"
+              >
                 <span className="w-2 h-2 rounded-full bg-[#F5C542]" />
-                <span className="text-white/85 text-sm font-medium tracking-wide">
+
+                <span className="text-white/90 font-medium">
                   Est. 2004 · Empowering 30,000+ Lives
                 </span>
-              </div>
+              </motion.div>
 
               {/* Headline */}
-              <h1 className="mb-8">
-                <span className="block text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white">
-                  Serving.
-                </span>
-                <span className="block text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-[#F5C542] mt-1.5">
-                  Caring.
-                </span>
-                <span className="block text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white mt-1.5">
-                  Reforming.
-                </span>
-              </h1>
+              <motion.h1
+                className="mb-8"
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.18,
+                    },
+                  },
+                }}
+              >
+                <div className="overflow-hidden">
+                  <motion.span
+                    variants={{
+                      hidden: {
+                        opacity: 0,
+                        y: 50,
+                      },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                      },
+                    }}
+                    transition={{
+                      duration: 0.7,
+                      ease: "easeOut",
+                    }}
+                    whileHover={{
+                      y: -5,
+                      scale: 1.04,
+                      textShadow: "0 0 16px rgba(255,255,255,0.5)",
+                    }}
+                    className="block text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white"
+                  >
+                    Serving.
+                  </motion.span>
+                </div>
+
+                <div className="overflow-hidden">
+                  <motion.span
+                    variants={{
+                      hidden: {
+                        opacity: 0,
+                        y: 50,
+                      },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                      },
+                    }}
+                    transition={{
+                      duration: 0.7,
+                      ease: "easeOut",
+                    }}
+                    whileHover={{
+                      y: -5,
+                      scale: 1.04,
+                      textShadow: "0 0 18px rgba(245,197,66,0.7)",
+                    }}
+                    className="block text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-[#F5C542]"
+                  >
+                    Caring.
+                  </motion.span>
+                </div>
+
+                <div className="overflow-hidden">
+                  <motion.span
+                    variants={{
+                      hidden: {
+                        opacity: 0,
+                        y: 50,
+                      },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                      },
+                    }}
+                    transition={{
+                      duration: 0.7,
+                      ease: "easeOut",
+                    }}
+                    whileHover={{
+                      y: -5,
+                      scale: 1.04,
+                      textShadow: "0 0 16px rgba(255,255,255,0.5)",
+                    }}
+                    className="block text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white"
+                  >
+                    Reforming.
+                  </motion.span>
+                </div>
+              </motion.h1>
             </motion.div>
 
             <motion.p
@@ -99,9 +207,32 @@ export default function Hero() {
           {/* RIGHT: Visual (approx 55%) */}
           <div className="lg:col-span-7 relative flex justify-center lg:justify-end mt-12 lg:mt-0">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+              initial={{
+                opacity: 0,
+                scale: 0.9,
+                y: 20,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                y: [0, -8, -12, -6, 0],
+              }}
+              transition={{
+                opacity: {
+                  duration: 0.8,
+                  ease: "easeOut",
+                },
+                scale: {
+                  duration: 0.8,
+                  ease: "easeOut",
+                },
+                y: {
+                  duration: 6,
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  ease: "easeInOut",
+                },
+              }}
               className="relative w-full max-w-[420px] xl:max-w-[460px] flex justify-center lg:mr-10"
             >
               {/* TOP-RIGHT GOLD DOT GRID (Placement 1: Tucked deeply into the image) */}
@@ -126,18 +257,18 @@ export default function Hero() {
                 className="absolute -bottom-12 right-[-10px] sm:-right-12 z-20 flex items-center gap-2.5"
               >
                 {/* Main Donate Card */}
-                <Link 
-                  to="/join-us" 
+                <Link
+                  to="/join-us"
                   className="bg-[#F5C542] px-6 py-3 rounded-[999px] shadow-[0_12px_30px_rgba(245,197,66,0.3)] hover:shadow-[0_15px_35px_rgba(245,197,66,0.4)] hover:-translate-y-1 transition-all duration-300"
                 >
                   <span className="text-[#0D6B57] font-bold text-[15.5px]">
                     Donate Now
                   </span>
                 </Link>
-                
+
                 {/* Arrow Button */}
-                <Link 
-                  to="/join-us" 
+                <Link
+                  to="/join-us"
                   className="w-12 h-12 bg-[#F5C542] rounded-full flex items-center justify-center shadow-[0_12px_30px_rgba(245,197,66,0.3)] hover:scale-110 transition-all duration-300 group"
                 >
                   <ArrowRight className="text-[#0D6B57] group-hover:translate-x-1 transition-transform duration-300" size={20} strokeWidth={2.5} />

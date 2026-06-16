@@ -32,6 +32,7 @@ export default function GuidingPrinciples() {
         </motion.div>
 
         {/* Principles Grid — 3 on top, 2 centered on bottom */}
+        <div className="principles-deck">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {guidingPrinciples.map((principle, index) => {
             const IconComponent = Icons[principle.icon];
@@ -42,9 +43,9 @@ export default function GuidingPrinciples() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className={`relative rounded-2xl p-8 border overflow-hidden group transition-all duration-300 hover:-translate-y-1 ${
-                  index >= 3 ? "lg:col-span-1" : ""
-                }`}
+                className={`principle-card relative rounded-2xl p-8 border overflow-hidden group transition-all duration-300 ${
+                index >= 3 ? "lg:col-span-1" : ""
+              }`}
                 style={{
                   background: "#FAF8F4",
                   borderColor: "#EAE5DC",
@@ -115,6 +116,7 @@ export default function GuidingPrinciples() {
           })}
         </div>
       </div>
+    </div>
     </section>
   );
 }

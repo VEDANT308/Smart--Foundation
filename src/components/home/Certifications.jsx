@@ -35,17 +35,19 @@ export default function Certifications() {
         </motion.div>
 
         {/* Certification Cards */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
+        <div className="flex flex-wrap justify-center gap-4 mb-16 certs-perspective">
           {certifications.map((cert, index) => {
             const IconComponent = Icons[cert.icon];
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white px-6 py-5 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-border/50 flex flex-col items-center justify-center gap-3 hover:border-primary-dark/20 hover:shadow-[0_8px_30px_rgba(17,120,100,0.08)] transition-all duration-300 w-[170px] group cursor-default"
+                 initial={{ opacity: 0, rotateX: -90 }}
+                 whileInView={{ opacity: 1, rotateX: 0 }}
+                 whileHover={{ rotateX: 25, boxShadow: "0 12px 30px rgba(0,0,0,0.15)", borderColor: "rgba(15,118,110,0.25)"}}
+                 viewport={{ once: false }}
+                 transition={{ duration: 0.8, delay: index * 0.3, ease: "easeOut" }}
+                className="flip-card cert-card bg-white px-6 py-5 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-border/50 flex flex-col items-center justify-center gap-3 hover:border-primary-dark/20 hover:shadow-[0_8px_30px_rgba(17,120,100,0.08)] transition-all duration-300 w-[170px] group cursor-default"
+                 style={{ transformOrigin: "top center" }}
               >
                 <div className="w-12 h-12 rounded-xl bg-primary-dark/8 text-primary-dark flex items-center justify-center group-hover:bg-primary-dark group-hover:text-white transition-colors duration-300">
                   {IconComponent && (

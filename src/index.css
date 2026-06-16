@@ -67,6 +67,93 @@
   .card-shadow {
     @apply shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-shadow duration-300;
   }
+  /* how we make difference */
+ .stats-perspective {
+  perspective: 1000px;
+}
+
+.domino-card {
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  transform: rotateX(90deg);
+  opacity: 0;
+}
+
+.domino-card.in-view {
+  animation: fallBottom 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fallBottom {
+  from {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+  /* certifications */
+  
+.cert-card:hover {
+  transform: rotateX(25deg);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+  @keyframes flipIn {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.certs-perspective {
+  perspective: 1000px;
+}
+
+.flip-card {
+  transform-origin: center top;
+  transform-style: preserve-3d;
+}
+/* guiding principle */
+  @media (min-width: 1024px) {
+  .principles-deck {
+    position: relative;
+    min-height: 760px;
+  }
+
+  .principles-deck .grid {
+    display: block;
+    position: relative;
+    height: 200%;
+  }
+
+  .principle-card {
+    position: absolute !important;
+    width: 31% !important;
+    top: 0 !important;
+    left: 50% !important;
+    height: 280px;
+    margin: 0 !important;
+    transition: transform 0.7s cubic-bezier(0.34, 1.2, 0.4, 1), opacity 0.5s ease !important;
+  }
+
+  .principle-card:nth-child(1) { transform: translate(-50%, 0) rotate(0deg) !important; z-index: 5; }
+  .principle-card:nth-child(2) { transform: translate(-65%, 16px) rotate(-6deg) !important; z-index: 4; opacity: 0.9; }
+  .principle-card:nth-child(3) { transform: translate(-35%, 28px) rotate(6deg) !important; z-index: 3; opacity: 0.85; }
+  .principle-card:nth-child(4) { transform: translate(-70%, 40px) rotate(-10deg) !important; z-index: 2; opacity: 0.8; }
+  .principle-card:nth-child(5) { transform: translate(-30%, 52px) rotate(10deg) !important; z-index: 1; opacity: 0.75; }
+
+  .principles-deck:hover .principle-card:nth-child(1) { transform: translate(-170%, 0) rotate(0deg) !important; opacity: 1; }
+  .principles-deck:hover .principle-card:nth-child(2) { transform: translate(-50%, 0) rotate(0deg) !important; opacity: 1; }
+  .principles-deck:hover .principle-card:nth-child(3) { transform: translate(70%, 0) rotate(0deg) !important; opacity: 1; }
+  .principles-deck:hover .principle-card:nth-child(4) { transform: translate(-110%, calc(100% + 24px)) rotate(0deg) !important; opacity: 1; }
+  .principles-deck:hover .principle-card:nth-child(5) { transform: translate(10%, calc(100% + 24px)) rotate(0deg) !important; opacity: 1; }
+}
 
   /* Marquee Animation */
   .marquee-container {
@@ -139,4 +226,34 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-gradient {
+  background-size: 200% 200%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0px rgba(245, 197, 66, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(245, 197, 66, 0.4));
+  }
+}
+
+.floating-ring {
+  animation: pulseGlow 4s ease-in-out infinite;
 }

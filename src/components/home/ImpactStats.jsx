@@ -65,7 +65,7 @@ export default function ImpactStats() {
         </motion.div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 stats-perspective">
           {impactStats.map((stat, idx) => (
             <StatCard key={idx} stat={stat} delay={idx * 0.1} />
           ))}
@@ -108,15 +108,18 @@ function StatCard({ stat, delay }) {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={controls}
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
-      className="rounded-2xl p-8 group hover:-translate-y-[6px] transition-all duration-300 text-center"
+      className={`domino-card ${inView ? "in-view" : ""} rounded-2xl p-8 group hover:-translate-y-[6px] transition-all duration-300 text-center`}
       style={{
+        position:"relative",
+        overflow:"hidden",
         background: "rgba(255,255,255,0.7)",
         backdropFilter: "blur(8px)",
         border: "1px solid rgba(15,118,110,0.1)",
         boxShadow: "0 4px 20px rgba(15,118,110,0.04)",
+        animationDelay: `${delay * 1.5}s`,
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.background = "rgba(255,255,255,0.95)";
@@ -129,6 +132,8 @@ function StatCard({ stat, delay }) {
         e.currentTarget.style.border = "1px solid rgba(15,118,110,0.1)";
       }}
     >
+      <span className="float-dot dot-1" />
+      <span className="float-dot dot-2" />
       <div
         className="w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-all duration-500"
         style={{
